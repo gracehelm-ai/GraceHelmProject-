@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Club Survey</title>
+</head>
+<body>
+    <h1><span style="color: rgb(246, 5, 45);">Apparel Sustainabilty Club Quiz</span></h1>
+
+    <ul style="list-style-type: square;">
+        <li>
+            <h4>This quiz will determine if you get invited into our club</h4>
+        </li>
+    </ul>
+
+    <form id="quizForm">
+
+        <h3>Which of these are you most interested in?</h3>
+        <input type="radio" name="q1" value="Apparel"> Apparel<br>
+        <input type="radio" name="q1" value="food"> Food<br>
+        <input type="radio" name="q1" value="technology"> Technology<br>
+
+        <h3>What would you rather do in your free time?</h3>
+        <input type="radio" name="q2" value="Shop"> Shop<br>
+        <input type="radio" name="q2" value="eat"> Eat<br>
+        <input type="radio" name="q2" value="games"> Play Video Games<br>
+
+        <h3>Which world issue would you solve first?</h3>
+        <input type="radio" name="q3" value="Fast Fashion"> Fast Fashion<br>
+        <input type="radio" name="q3" value="obesity"> Obesity<br>
+        <input type="radio" name="q3" value="phoneAddiction"> Phone Addiction<br>
+
+        <br>
+        <button type="submit">Submit</button>
+    </form>
+    <p id="result"></p>
+
+    <script>
+        document.getElementById("quizForm").addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            let score = 0;
+
+            if (document.querySelector('input[name="q1"]:checked')?.value === "Apparel") score++;
+            if (document.querySelector('input[name="q2"]:checked')?.value === "Shop") score++;
+            if (document.querySelector('input[name="q3"]:checked')?.value === "Fast Fashion") score++;
+
+
+            const result = document.getElementById("result");
+
+            if (score > 2) {
+            result.innerHTML = "Congratulations! You are invited to join the Apparel Sustainability Club!" +
+            " <a href='ClubSignup.html'>Join Here</a>";
+            } else {
+                result.textContent = "(Thank you for taking the quiz. Unfortunately, you do not qualify to join the club at this time.+ <a href='ClubSignup.html'>Join Here</a>;";
+            }
+        });
+    </script>
+    <h2><a href="file:///C:/Users/SoDAA_Student/Downloads/CodePractice/GraceHelmProject.html">Go Back</a></h2>
+</body>
+</html>
